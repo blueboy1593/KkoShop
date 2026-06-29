@@ -1,0 +1,39 @@
+# 쿠샵 (KkoShop)
+
+이커머스(쿠팡 스타일) 느낌의 **Android 학습용 토이 앱**. 아래 기술 스택을 한 앱에서 모두 다루는 것이 목표입니다. View 시스템(XML + ViewBinding) 기반.
+
+## 다루는 기술 스택
+
+| # | 주제 | 구현 위치 |
+|---|------|-----------|
+| 1 | **동적 앱 아이콘** — 2개 `activity-alias`를 `PackageManager.setComponentEnabledSetting()`으로 전환 | [`launcher/IconAliasManager.kt`](app/src/main/java/com/kko/kkoshop/launcher/IconAliasManager.kt), [`AndroidManifest.xml`](app/src/main/AndroidManifest.xml) |
+| 2 | **API 레벨별 블러 뷰** — API 31+ `RenderEffect` / 미만 `RenderScript` + 프레임 쓰로틀링 | [`widget/BlurBackdropView.kt`](app/src/main/java/com/kko/kkoshop/widget/BlurBackdropView.kt), [`widget/RenderScriptBlur.kt`](app/src/main/java/com/kko/kkoshop/widget/RenderScriptBlur.kt) |
+| 3 | **ViewPager2** — 배너 캐러셀, `onPageScrolled` offset으로 블러 크로스페이드 | [`presentation/home/adapter/BannerAdapter.kt`](app/src/main/java/com/kko/kkoshop/presentation/home/adapter/BannerAdapter.kt) |
+| 4 | **Jetpack App Startup** — `dependencies()` 위상정렬, `EntryPointAccessors`로 Hilt 연동 | [`startup/`](app/src/main/java/com/kko/kkoshop/startup) |
+| 5 | **Hilt DI** — Singleton / ViewModel / ActivityRetained / Activity 스코프 | [`di/`](app/src/main/java/com/kko/kkoshop/di) |
+| 6 | **MVVM(홈) + MVP(상세)** — UseCase / Repository / DataSource 계층 | [`presentation/`](app/src/main/java/com/kko/kkoshop/presentation), [`domain/`](app/src/main/java/com/kko/kkoshop/domain), [`data/`](app/src/main/java/com/kko/kkoshop/data) |
+
+## 아키텍처
+
+Clean Architecture 3계층 — 의존성 방향은 `presentation → domain ← data`.
+
+```
+domain/        순수 Kotlin (model, repository 인터페이스, usecase)
+data/          domain 인터페이스 구현 (datasource, repository, config)
+presentation/  home(MVVM) · detail(MVP) · settings
+di/ startup/ launcher/ widget/
+```
+
+## 빌드
+
+JDK 17+ 필요. Android Studio로 열면 자동 처리되고, 커맨드라인은:
+
+```bash
+export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"  # 번들 JBR(JDK 21)
+./gradlew :app:assembleDebug
+./gradlew :app:testDebugUnitTest
+```
+
+- AGP 8.9.1 · Gradle 8.13 · Kotlin 2.1.0 · compileSdk 36 · minSdk 24
+
+> 학습용 프로젝트입니다. 상품/배너 데이터는 `ProductLocalDataSource`의 하드코딩 값이라 네트워크 없이 동작합니다.

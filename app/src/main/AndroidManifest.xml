@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <application
+        android:name=".KkoShopApp"
+        android:allowBackup="true"
+        android:icon="@drawable/ic_launcher_default"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:hardwareAccelerated="true"
+        android:theme="@style/Theme.KkoShop">
+
+        <!--
+          HomeActivity itself carries NO launcher intent-filter.
+          The launcher entry is provided by the two activity-alias below, so that
+          PackageManager.setComponentEnabledSetting() can swap the visible icon
+          at runtime without ever touching the real Activity component.
+        -->
+        <activity
+            android:name=".presentation.home.HomeActivity"
+            android:exported="false" />
+
+        <!--
+          Default launcher icon (enabled by default).
+          Rule learned the hard way (see 이력서 Q&A): you must NEVER end up with every
+          LAUNCHER alias disabled, or the app icon disappears from the launcher and the
+          app becomes unlaunchable. IconAliasManager enables the target BEFORE disabling
+          the other, and refuses to disable the last enabled alias.
+        -->
+        <activity-alias
+            android:name=".launcher.DefaultAlias"
+            android:targetActivity=".presentation.home.HomeActivity"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@drawable/ic_launcher_default"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!--
+          Event (추석/Chuseok) launcher icon. Disabled by default; toggled on from
+          Settings. In production the server sends an iconType string (christmas,
+          chuseokKor, ...) that maps to one of these aliases.
+        -->
+        <activity-alias
+            android:name=".launcher.EventAlias"
+            android:targetActivity=".presentation.home.HomeActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/ic_launcher_event"
+            android:label="@string/app_name_event">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity
+            android:name=".presentation.detail.ProductDetailActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".presentation.settings.SettingsActivity"
+            android:exported="false" />
+
+        <!--
+          Jetpack App Startup. Only the top-level initializer is declared here;
+          its dependencies() pulls in LoggerInitializer + AppClockInitializer first
+          (topological sort). A single InitializationProvider replaces what used to be
+          many per-library ContentProviders.
+        -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:node="merge">
+            <meta-data
+                android:name="com.kko.kkoshop.startup.RemoteConfigInitializer"
+                android:value="androidx.startup" />
+        </provider>
+
+    </application>
+
+</manifest>

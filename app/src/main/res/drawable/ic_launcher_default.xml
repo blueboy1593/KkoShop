@@ -1,0 +1,18 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#2E7CF6"
+        android:pathData="M0,18 a18,18 0 0 1 18,-18 h72 a18,18 0 0 1 18,18 v72 a18,18 0 0 1 -18,18 h-72 a18,18 0 0 1 -18,-18 z" />
+    <!-- Shopping bag -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,44 h40 l-4,40 a6,6 0 0 1 -6,5.5 h-20 a6,6 0 0 1 -6,-5.5 z" />
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="5"
+        android:fillColor="#00000000"
+        android:pathData="M44,46 v-6 a10,10 0 0 1 20,0 v6" />
+</vector>

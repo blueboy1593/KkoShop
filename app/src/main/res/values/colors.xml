@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="kko_blue">#FF2E7CF6</color>
+    <color name="kko_blue_dark">#FF1B4FD0</color>
+    <color name="kko_red">#FFB23A48</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF101418</color>
+    <color name="gray_bg">#FFF3F4F6</color>
+    <color name="gray_line">#FFE5E7EB</color>
+    <color name="gray_text">#FF6B7280</color>
+    <color name="rocket_blue">#FF1A73E8</color>
+</resources>

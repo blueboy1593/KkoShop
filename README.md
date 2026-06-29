@@ -2,6 +2,12 @@
 
 이커머스(쿠팡 스타일) 느낌의 **Android 학습용 토이 앱**. 아래 기술 스택을 한 앱에서 모두 다루는 것이 목표입니다. View 시스템(XML + ViewBinding) 기반.
 
+## 스크린샷
+
+| 홈 — MVVM · ViewPager2 배너 · RenderEffect 블러 · App Startup 트레이스 | 상품 상세 — MVP |
+|:---:|:---:|
+| <img src="docs/screenshots/home.png" width="280"/> | <img src="docs/screenshots/detail.png" width="280"/> |
+
 ## 다루는 기술 스택
 
 | # | 주제 | 구현 위치 |

@@ -18,6 +18,7 @@
 | 4 | **Jetpack App Startup** — `dependencies()` 위상정렬, `EntryPointAccessors`로 Hilt 연동 | [`startup/`](app/src/main/java/com/kko/kkoshop/startup) |
 | 5 | **Hilt DI** — Singleton / ViewModel / ActivityRetained / Activity 스코프 | [`di/`](app/src/main/java/com/kko/kkoshop/di) |
 | 6 | **MVVM(홈) + MVP(상세)** — UseCase / Repository / DataSource 계층 | [`presentation/`](app/src/main/java/com/kko/kkoshop/presentation), [`domain/`](app/src/main/java/com/kko/kkoshop/domain), [`data/`](app/src/main/java/com/kko/kkoshop/data) |
+| 7 | **REST API 호출** — Retrofit + OkHttp + kotlinx.serialization으로 [DummyJSON](https://dummyjson.com) 실제 호출, 실패 시 로컬 폴백(방어적 설계) | [`data/remote/`](app/src/main/java/com/kko/kkoshop/data/remote), [`di/NetworkModule.kt`](app/src/main/java/com/kko/kkoshop/di/NetworkModule.kt) |
 
 ## 아키텍처
 
@@ -42,4 +43,4 @@ export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"  
 
 - AGP 8.9.1 · Gradle 8.13 · Kotlin 2.1.0 · compileSdk 36 · minSdk 24
 
-> 학습용 프로젝트입니다. 상품/배너 데이터는 `ProductLocalDataSource`의 하드코딩 값이라 네트워크 없이 동작합니다.
+> 학습용 프로젝트입니다. 상품 목록은 [DummyJSON](https://dummyjson.com) API에서 실시간으로 받아오고, 네트워크 실패 시 `ProductLocalDataSource`의 로컬 데이터로 폴백합니다. 배너는 로컬 데이터입니다.
